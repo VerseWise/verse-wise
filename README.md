@@ -1,10 +1,21 @@
 # VERSEWise — Real-Time RAG Conversational AI Backend
 
-> **HackAddis2024 Winner** · **Indigitous #HACK2024 Global Popular Vote Winner**
+> **HackAddis2024 Winner** *(Oct 25–27, 2024 · Indigitous & Great Commission Ministry Ethiopia)* · **Indigitous #HACK2024 Global Popular Vote Winner**
 
-VERSEWise is a real-time Retrieval-Augmented Generation (RAG) conversational AI backend for Bible study, scripture exploration, and theological Q&A. It serves grounded responses over **WebSockets** and a **Telegram bot**, pairs **Weaviate** semantic vector search with **OpenAI (`gpt-4o-mini`)** via **LangChain**, maintains per-session conversation history in **Redis**, and stays synchronized with curated content through a **RabbitMQ** ingestion worker fed by the companion Flask CMS.
+VERSEWise (`versewise.io`) is a real-time Retrieval-Augmented Generation (RAG) conversational AI backend for Bible study, scripture exploration, and theological Q&A. It serves grounded responses over **WebSockets** and a **Telegram bot** (`@VerseWiseBiblicalBot`), pairs **Weaviate** semantic vector search with **OpenAI (`gpt-4o-mini`)** via **LangChain**, maintains per-session conversation history in **Redis**, and stays synchronized with curated content through a **RabbitMQ** ingestion worker fed by the companion Flask CMS.
 
 ![VERSEWise Web App Preview](docs/assets/web-app-preview.png)
+
+<table>
+  <tr>
+    <th align="center">Mobile Web App (<code>verse-wise-web-app</code>)</th>
+    <th align="center">Telegram Bot (<code>@VerseWiseBiblicalBot</code>)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/mobile-app-preview.jpg" alt="VERSEWise Mobile Web App Preview" width="240" /></td>
+    <td align="center"><img src="docs/assets/telegram-bot-preview.jpg" alt="VERSEWise Telegram Bot Preview" width="240" /></td>
+  </tr>
+</table>
 
 ## Ecosystem Repositories
 
@@ -73,7 +84,7 @@ flowchart LR
 
 ## Key Features
 
-- **Dual Conversational Interfaces**: Concurrent support for persistent WebSocket sessions (`main.py` using `websockets`) and Telegram bot polling (`bot.py` using `python-telegram-bot`).
+- **Dual Conversational Interfaces**: Concurrent support for persistent WebSocket sessions (`main.py` using `websockets`) and Telegram bot polling (`bot.py` / `@VerseWiseBiblicalBot` using `python-telegram-bot`, designed to meet users on Ethiopia's most widely used messaging platform).
 - **Weaviate Semantic Retrieval**: Configured via `schema.json` (`CRURAG` class) using `text2vec-openai` embeddings and an HNSW vector index with cosine distance (`vectorCacheMaxObjects: 1000000`).
 - **Session Memory Management**: `RedisService` stores pickled LangChain message histories keyed by `chat_id` with a 30-minute TTL (`nx=True`), keeping multi-turn dialogue fast while bounding context length at 50 messages.
 - **Event-Driven Embedding Pipeline**: `embedder.py` listens to the `rag_content` RabbitMQ queue with `prefetch_count=5` and manual acknowledgments (`auto_ack=False`) to keep Weaviate synchronized with CMS content lifecycle events (`create`, `update`, `delete`).
@@ -205,7 +216,7 @@ verse-wise/
 ├── docker-compose.yml              # Multi-service stack (server, embedder, bot, weaviate, redis)
 ├── requirements.txt                # Pinned Python dependencies
 ├── .env.example                    # Environment variable template
-├── docs/assets/                    # Documentation visuals (web-app-preview.png)
+├── docs/assets/                    # Documentation visuals (web-app-preview.png, mobile-app-preview.jpg, telegram-bot-preview.jpg)
 ├── message/
 │   └── message_manager.py          # RAG turn orchestration, system prompt, Redis & Weaviate calls
 ├── services/
